@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "======================================"
+echo " AI WORKSTATION STATUS"
+echo "======================================"
+echo
+
+services=(
+    "docker"
+    "ollama"
+)
+
+for svc in "${services[@]}"; do
+    if systemctl is-active --quiet "$svc"; then
+        printf "✓ %-10s Running\n" "$svc"
+    else
+        printf "✗ %-10s Stopped\n" "$svc"
+    fi
+done
+
+echo
+
+echo "Memory"
+free -h
+
+echo
+
+echo "Disk"
+df -h /
+
+echo
+
+echo "Models"
+ollama list || true

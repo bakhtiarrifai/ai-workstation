@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+
+COMMAND="${1:-help}"
+
+case "$COMMAND" in
+
+status)
+    exec "$ROOT/cmd/status.sh"
+    ;;
+
+models)
+    exec "$ROOT/cmd/models.sh"
+    ;;
+
+doctor)
+    exec "$ROOT/cmd/doctor.sh"
+    ;;
+
+version)
+    exec "$ROOT/cmd/version.sh"
+    ;;
+
+help|*)
+    cat <<EOT
+
+AI Workstation
+
+Usage:
+
+    ai status
+    ai models
+    ai doctor
+    ai version
+
+EOT
+    ;;
+esac
