@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+
+source "$ROOT/lib/output.sh"
+source "$ROOT/lib/docker.sh"
+source "$ROOT/lib/ollama.sh"
+
+print_header "AI Workstation Status"
+
+if docker_running; then
+    ok "Docker" "Running"
+else
+    err "Docker" "Stopped"
+fi
+
+if ollama_running; then
+    ok "Ollama" "Running"
+else
+    err "Ollama" "Stopped"
+fi
+
+if openwebui_running; then
+    ok "Open WebUI" "Running"
+else
+    warn "Open WebUI" "Stopped"
+fi
+
+echo
+
+print_header "Memory"
+
+free -h
+
+echo
+
+print_header "Models"
+
+ollama_models

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+cat <<EOF
+AI Workstation
+
+Usage:
+
+  ai status
+  ai doctor
+  ai models
+  ai version
+
+Examples:
+
+  ai status
+  ai models
+
+EOF

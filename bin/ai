@@ -1,40 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+SCRIPT="$(readlink -f "$0")"
+ROOT="$(cd "$(dirname "$SCRIPT")/.." && pwd)"
 
 COMMAND="${1:-help}"
+shift || true
 
-case "$COMMAND" in
+CMD="$ROOT/cmd/$COMMAND"
 
-status)
-    exec "$ROOT/cmd/status.sh"
-    ;;
+if [[ -x "$CMD" ]]; then
+    "$CMD" "$@"
+    exit $?
+fi
 
-models)
-    exec "$ROOT/cmd/models.sh"
-    ;;
-
-doctor)
-    exec "$ROOT/cmd/doctor.sh"
-    ;;
-
-version)
-    exec "$ROOT/cmd/version.sh"
-    ;;
-
-help|*)
-    cat <<EOT
-
-AI Workstation
-
-Usage:
-
-    ai status
-    ai models
-    ai doctor
-    ai version
-
-EOT
-    ;;
-esac
+"$ROOT/cmd/help"
